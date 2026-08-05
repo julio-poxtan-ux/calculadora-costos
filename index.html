@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Precios y Punto de Equilibrio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Calculadora de Precios y Punto de Equilibrio</h1>
+            <p>Ajusta los valores en las celdas amarillas para ver los cálculos en tiempo real.</p>
+        </header>
+
+        <section class="dashboard card highlight-card">
+            <h2>Dashboard: Resumen del Negocio</h2>
+            <div class="metrics-grid">
+                <div class="metric-box">
+                    <span class="label">Total Gastos Fijos</span>
+                    <span class="value" id="dash-fixed-costs">$0.00</span>
+                </div>
+                <div class="metric-box">
+                    <span class="label">Costo Fijo Unitario</span>
+                    <span class="value" id="dash-unit-fixed">$0.00</span>
+                </div>
+                <div class="metric-box break-even-box">
+                    <span class="label">Punto de Equilibrio (Unidades)*</span>
+                    <span class="value highlight-text" id="dash-breakeven">0</span>
+                    <small>*Ventas totales necesarias para no perder dinero.</small>
+                </div>
+            </div>
+        </section>
+
+        <div class="layout-grid">
+            <section class="card">
+                <h2>1. Gastos Fijos Mensuales</h2>
+                <div class="input-group">
+                    <label>Renta del Local:</label>
+                    <input type="number" id="fx-renta" class="editable input-calc" value="6000" min="0">
+                </div>
+                <div class="input-group">
+                    <label>Luz (Electricidad):</label>
+                    <input type="number" id="fx-luz" class="editable input-calc" value="800" min="0">
+                </div>
+                <div class="input-group">
+                    <label>Agua:</label>
+                    <input type="number" id="fx-agua" class="editable input-calc" value="300" min="0">
+                </div>
+                <div class="input-group">
+                    <label>Internet / Teléfono:</label>
+                    <input type="number" id="fx-internet" class="editable input-calc" value="500" min="0">
+                </div>
+                <div class="input-group">
+                    <label>Otros (Limpieza, seguros):</label>
+                    <input type="number" id="fx-otros" class="editable input-calc" value="400" min="0">
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>2. Estimación de Ventas</h2>
+                <p class="help-text">¿Cuántos productos (sumando todos) esperas vender al mes?</p>
+                <div class="input-group large-input">
+                    <label>Volumen Total Esperado:</label>
+                    <input type="number" id="sales-volume" class="editable input-calc" value="500" min="1">
+                </div>
+            </section>
+        </div>
+
+        <section class="card">
+            <h2>3. Calculadora por Producto</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Costo Material (MXN)</th>
+                            <th>+ Costo Fijo Unit.</th>
+                            <th>= Costo Total Vivo</th>
+                            <th>Margen Deseado (%)</th>
+                            <th>Precio Sugerido</th>
+                            <th>Ganancia Neta</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-tbody">
+                        <!-- Generado por JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

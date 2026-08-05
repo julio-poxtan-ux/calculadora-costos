@@ -1,0 +1,203 @@
+:root {
+    --primary-color: #1F4E78;
+    --secondary-color: #2F75B5;
+    --bg-color: #f4f6f9;
+    --card-bg: #ffffff;
+    --editable-bg: #FFF2CC;
+    --editable-border: #f6ca2f;
+    --result-bg: #D9E1F2;
+    --text-main: #333333;
+    --text-light: #595959;
+    --border-color: #e0e0e0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+header p {
+    color: var(--text-light);
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border: 1px solid var(--border-color);
+}
+
+.card h2 {
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+    font-size: 1.25rem;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.layout-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 768px) {
+    .layout-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.input-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.input-group label {
+    font-weight: 500;
+}
+
+input {
+    width: 120px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    text-align: right;
+    font-size: 1rem;
+}
+
+input.editable {
+    background-color: var(--editable-bg);
+    border-color: var(--editable-border);
+    font-weight: bold;
+}
+
+input.editable:focus {
+    outline: none;
+    box-shadow: 0 0 5px var(--editable-border);
+}
+
+.large-input input {
+    width: 150px;
+    font-size: 1.2rem;
+}
+
+.help-text {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 15px;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.metric-box {
+    background: #fafafa;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.metric-box.break-even-box {
+    background: #FFE699;
+    border-color: #e6b800;
+}
+
+.metric-box .label {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.metric-box .value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.metric-box .highlight-text {
+    color: #b38600;
+}
+
+.metric-box small {
+    margin-top: 5px;
+    font-size: 0.75rem;
+    color: #666;
+}
+
+/* Table Styles */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    padding: 12px 10px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+}
+
+th {
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 0.9rem;
+}
+
+td input {
+    width: 90px;
+    margin: 0 auto;
+}
+
+.col-total {
+    font-weight: bold;
+}
+
+.col-suggested {
+    background-color: var(--result-bg);
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.col-profit {
+    color: #2e7d32;
+    font-weight: bold;
+}
